@@ -9,8 +9,14 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        background: "#080810",
+        foreground: "#F8F8FF",
+        surface: "#0F0F1A",
+        primary: "#7C3AED",
+        secondary: "#06B6D4",
+      },
+      fontFamily: {
+        sans: ["Inter", "system-ui", "sans-serif"],
       },
     },
   },

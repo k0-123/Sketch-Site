@@ -292,6 +292,8 @@ function EditorContent() {
               <SceneViewer
                 sceneData={sceneData}
                 interactive={true}
+                particlesEnabled={particlesOn}
+                postProcessingEnabled={postProcessingOn}
                 style={{ width: "100%", height: "100%" }}
               />
               {/* Floating controls */}

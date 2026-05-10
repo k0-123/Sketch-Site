@@ -8,6 +8,7 @@ export function exportToHTML(sceneJSON: SceneJSON) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${sceneJSON.title} — Built with SketchSite</title>
   <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { background: ${sceneJSON.theme.backgroundColor}; overflow: hidden; font-family: 'Inter', system-ui, sans-serif; }
     canvas { display: block; }
@@ -35,7 +36,6 @@ export function exportToHTML(sceneJSON: SceneJSON) {
       transition: opacity 0.2s;
     }
     .badge:hover { opacity: 0.8; }
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
   </style>
 </head>
 <body>
@@ -44,7 +44,7 @@ export function exportToHTML(sceneJSON: SceneJSON) {
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
   <script>
-    const SCENE = ${JSON.stringify(sceneJSON)};
+    const SCENE = ${JSON.stringify(sceneJSON).replace(/<\//g, '<\/')};
 
     (function() {
       const container = document.getElementById('container');
@@ -77,6 +77,7 @@ export function exportToHTML(sceneJSON: SceneJSON) {
 
       const panelMeshes = [];
       const panels = [];
+      const panelOriginalY = [];
       const textOverlays = [];
 
       SCENE.sections.forEach(function(section) {
@@ -109,6 +110,7 @@ export function exportToHTML(sceneJSON: SceneJSON) {
         group.rotation.set(section.rotation.x, section.rotation.y, section.rotation.z);
         scene.add(group);
         panels.push(group);
+        panelOriginalY.push(section.position.y);
 
         const div = document.createElement('div');
         div.className = 'scene-panel-text';
@@ -263,7 +265,7 @@ export function exportToHTML(sceneJSON: SceneJSON) {
 
         // Animate panels
         panels.forEach(function(panel, i) {
-          panel.position.y += Math.sin(elapsed * 0.5 + i) * 0.001;
+          panel.position.y = panelOriginalY[i] + Math.sin(elapsed * 0.5 + i) * 0.1;
         });
 
         // Update text overlays

@@ -10,6 +10,8 @@ interface SceneViewerProps {
   onPanelClick?: (section: SceneSection) => void;
   className?: string;
   style?: React.CSSProperties;
+  particlesEnabled?: boolean;
+  postProcessingEnabled?: boolean;
 }
 
 export default function SceneViewer({
@@ -18,6 +20,8 @@ export default function SceneViewer({
   onPanelClick,
   className = "",
   style,
+  particlesEnabled = true,
+  postProcessingEnabled = true,
 }: SceneViewerProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const rendererRef = useRef<SketchSiteRenderer | null>(null);
@@ -48,6 +52,14 @@ export default function SceneViewer({
       }
     };
   }, [sceneData, interactive, stableOnPanelClick]);
+
+  useEffect(() => {
+    rendererRef.current?.setParticlesEnabled(particlesEnabled);
+  }, [particlesEnabled]);
+
+  useEffect(() => {
+    rendererRef.current?.setPostProcessingEnabled(postProcessingEnabled);
+  }, [postProcessingEnabled]);
 
   return (
     <div

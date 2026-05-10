@@ -15,6 +15,7 @@ export class SketchSiteRenderer {
   private clock: THREE.Clock;
   private animationId: number | null = null;
   private panels: THREE.Group[] = [];
+  private panelOriginalY: number[] = [];
   private panelMeshes: THREE.Mesh[] = [];
   private particles: THREE.Points | null = null;
   private particlePositions: Float32Array | null = null;
@@ -182,6 +183,7 @@ export class SketchSiteRenderer {
 
       this.scene.add(group);
       this.panels.push(group);
+      this.panelOriginalY.push(section.position.y);
     });
   }
 
@@ -483,7 +485,7 @@ export class SketchSiteRenderer {
 
     // Animate panels (subtle float)
     this.panels.forEach((panel, i) => {
-      panel.position.y += Math.sin(elapsed * 0.5 + i) * 0.001;
+      panel.position.y = this.panelOriginalY[i] + Math.sin(elapsed * 0.5 + i) * 0.1;
     });
 
     // Update text overlays
